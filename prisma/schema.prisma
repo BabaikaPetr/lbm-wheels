@@ -1,0 +1,93 @@
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  NEW
+  IN_REVIEW
+  COMPLETED
+  CANCELLED
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  role         UserRole @default(USER)
+  createdAt    DateTime @default(now())
+  orders       Order[]
+}
+
+model MotorcycleModel {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  brand       String
+  name        String
+  description String?
+  imageUrl    String?
+  sortOrder   Int      @default(0)
+  orders      Order[]
+
+  @@map("motorcycle_models")
+}
+
+model Wheel {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  imageUrl    String?
+  /// Цена в рублях (целое число для простоты)
+  price       Int
+  sortOrder   Int      @default(0)
+  orders      Order[]
+}
+
+model Service {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  name        String
+  description String?
+  price       Int
+  /// oil | maintenance | custom | other
+  category    String
+  sortOrder   Int            @default(0)
+  orderLines  OrderService[]
+}
+
+model Order {
+  id                String          @id @default(cuid())
+  userId            String
+  user              User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  motorcycleModelId String
+  motorcycleModel   MotorcycleModel @relation(fields: [motorcycleModelId], references: [id])
+  wheelId           String
+  wheel             Wheel           @relation(fields: [wheelId], references: [id])
+  status            OrderStatus     @default(NEW)
+  customerNote      String?
+  totalPrice        Int
+  createdAt         DateTime        @default(now())
+  services          OrderService[]
+}
+
+model OrderService {
+  orderId   String
+  serviceId String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  service   Service @relation(fields: [serviceId], references: [id])
+
+  @@id([orderId, serviceId])
+}
