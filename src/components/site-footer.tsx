@@ -9,9 +9,21 @@ const mainLinks = [
 ];
 
 const socialLinks = [
-  { href: "https://instagram.com", label: "Instagram", short: "IG" },
-  { href: "https://t.me", label: "Telegram", short: "TG" },
-  { href: "https://youtube.com", label: "YouTube", short: "YT" },
+  {
+    href: "https://www.instagram.com/lbm_bike?igsh=MWI1Y2luaXl4cm4yNg==",
+    label: "Instagram",
+    icon: "/insta.png",
+  },
+  {
+    href: "https://t.me/verapetr16",
+    label: "Telegram",
+    icon: "/icon-telegram.png",
+  },
+  {
+    href: "https://www.youtube.com/@lbm8631",
+    label: "YouTube",
+    icon: "/youtube.png",
+  },
 ];
 
 export function SiteFooter() {
@@ -33,8 +45,8 @@ export function SiteFooter() {
               </p>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-              Кастомные колёса и сервис для мотоциклов. Подбираем, производим и обслуживаем проекты
-              любой сложности.
+              Кастомные колёса и сервис для мотоциклов. Подбираем, производим и
+              обслуживаем проекты любой сложности.
             </p>
           </div>
 
@@ -56,16 +68,22 @@ export function SiteFooter() {
           <div className="flex flex-col gap-3">
             <p className="text-sm font-semibold text-white">Мы в соцсетях</p>
             <div className="flex items-center gap-2">
-              {socialLinks.map(({ href, label, short }) => (
+              {socialLinks.map(({ href, label, icon }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs font-semibold tracking-wide text-zinc-400 transition hover:border-amber-500/40 hover:text-amber-400"
+                  className="rounded-lg border border-white/10 p-1.5 transition hover:border-amber-500/40 hover:opacity-90"
                 >
-                  {short}
+                  <Image
+                    src={icon}
+                    alt={label}
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 rounded-full object-cover"
+                  />
                 </a>
               ))}
             </div>
