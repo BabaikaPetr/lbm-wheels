@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   },
   description:
     "Конфигуратор кастомных мотоциклетных колёс и услуг мотомастерской LBM. Заявка онлайн.",
+  icons: {
+    icon: "/lbm-logo.png",
+    apple: "/lbm-logo.png",
+  },
 };
 
 export default function RootLayout({

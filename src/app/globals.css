@@ -3,6 +3,9 @@
 :root {
   --background: #060708;
   --foreground: #e4e4e7;
+  --accent: #bf8830;
+  --accent-hover: #d4a04a;
+  --accent-dark: #9a6d26;
 }
 
 @theme inline {
@@ -10,6 +13,17 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Акцент #BF8830 — переопределение amber/orange по всему сайту */
+  --color-amber-400: #d4a04a;
+  --color-amber-500: #bf8830;
+  --color-amber-600: #bf8830;
+  --color-amber-700: #9a6d26;
+  --color-amber-900: #4a3510;
+  --color-orange-400: #d4a04a;
+  --color-orange-500: #bf8830;
+  --color-orange-600: #9a6d26;
+  --color-orange-700: #8a6020;
 }
 
 body {
@@ -18,6 +32,6 @@ body {
 }
 
 ::selection {
-  background: rgba(189, 124, 12, 0.524);
+  background: rgba(191, 136, 48, 0.52);
   color: #fff;
 }

@@ -37,6 +37,13 @@ export default function WheelsPage() {
       <section className="mt-10 grid gap-4 sm:grid-cols-3">
         {wheelCollections.map((wheel) => (
           <article key={wheel.name} className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+            <div className="mb-4 flex aspect-[4/3] items-center justify-center rounded-xl border border-dashed border-white/20 bg-[#0b0e12] p-3 text-center">
+              <p className="text-xs leading-relaxed text-zinc-500">
+                Блок для фото колёс
+                <br />
+                (можно вставить изображение)
+              </p>
+            </div>
             <h2 className="text-lg font-semibold text-white">{wheel.name}</h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">{wheel.description}</p>
             <p className="mt-4 text-xs uppercase tracking-wide text-amber-500/80">{wheel.features}</p>
@@ -52,7 +59,7 @@ export default function WheelsPage() {
         </p>
         <Link
           href="/configurator"
-          className="mt-5 inline-flex rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-black transition hover:bg-amber-500"
+          className="mt-5 inline-flex rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-black transition hover:bg-amber-400"
         >
           Собрать комплект
         </Link>

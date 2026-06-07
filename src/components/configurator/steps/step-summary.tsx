@@ -147,7 +147,7 @@ export function StepSummary() {
           <div className="mt-3 flex flex-wrap gap-2">
             <Link
               href={`/login?callbackUrl=${encodeURIComponent("/configurator")}`}
-              className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-black hover:bg-amber-500"
+              className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-black hover:bg-amber-400"
             >
               Войти
             </Link>
@@ -172,7 +172,7 @@ export function StepSummary() {
             type="button"
             disabled={submitting || !selectedBike || !selectedWheel}
             onClick={submit}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 py-3 text-sm font-semibold text-black shadow-lg shadow-amber-900/20 transition hover:from-amber-500 hover:to-orange-500 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 py-3 text-sm font-semibold text-black shadow-lg shadow-amber-900/20 transition hover:from-amber-400 hover:to-orange-400 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
             Отправить заявку в LBM

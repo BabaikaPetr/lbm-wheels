@@ -82,7 +82,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-amber-600 py-2.5 text-sm font-semibold text-black hover:bg-amber-500 disabled:opacity-50"
+          className="w-full rounded-xl bg-amber-600 py-2.5 text-sm font-semibold text-black hover:bg-amber-400 disabled:opacity-50"
         >
           {loading ? "Вход…" : "Войти"}
         </button>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { auth, signOut } from "@/auth";
 import { isAdmin } from "@/lib/admin";
@@ -27,11 +28,18 @@ export async function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2 font-semibold tracking-tight"
+          className="flex items-center gap-2.5 font-semibold tracking-tight"
         >
-          <span className="h-8 w-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-700 shadow-[0_0_24px_rgba(245,158,11,0.25)]" />
+          <Image
+            src="/lbm-logo.png"
+            alt="LBM Wheels"
+            width={40}
+            height={40}
+            className="h-9 w-9 shrink-0 rounded-full object-contain sm:h-10 sm:w-10"
+            priority
+          />
           <span className="text-white">
-            LBM <span className="text-zinc-500 font-normal">Wheels</span>
+            LBM <span className="font-normal text-zinc-500">Wheels</span>
           </span>
         </Link>
         {/* Desktop navigation */}
@@ -79,7 +87,7 @@ export async function SiteHeader() {
               </Link>
               <Link
                 href="/register"
-                className="rounded-lg bg-amber-600/90 px-3 py-1.5 text-sm font-medium text-black shadow-sm transition hover:bg-amber-500"
+                className="rounded-lg bg-amber-600/90 px-3 py-1.5 text-sm font-medium text-black shadow-sm transition hover:bg-amber-400"
               >
                 Регистрация
               </Link>
@@ -146,7 +154,7 @@ export async function SiteHeader() {
                   </Link>
                   <Link
                     href="/register"
-                    className="mt-1 rounded-lg bg-amber-600/90 px-3 py-2 text-sm font-medium text-black shadow-sm transition hover:bg-amber-500"
+                    className="mt-1 rounded-lg bg-amber-600/90 px-3 py-2 text-sm font-medium text-black shadow-sm transition hover:bg-amber-400"
                   >
                     Регистрация
                   </Link>

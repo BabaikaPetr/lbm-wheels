@@ -124,7 +124,7 @@ export function AddServiceForm() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-500 disabled:opacity-50"
+        className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-400 disabled:opacity-50"
       >
         {pending ? "Сохранение…" : "Добавить услугу"}
       </button>

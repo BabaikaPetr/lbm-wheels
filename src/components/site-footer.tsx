@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const mainLinks = [
@@ -19,9 +20,18 @@ export function SiteFooter() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-md">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-amber-500/90">
-              LBM Wheels
-            </p>
+            <div className="flex items-center gap-3">
+              <Image
+                src="/lbm-logo.png"
+                alt="LBM Wheels"
+                width={48}
+                height={48}
+                className="h-12 w-12 shrink-0 rounded-full object-contain"
+              />
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-amber-500/90">
+                LBM Wheels
+              </p>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">
               Кастомные колёса и сервис для мотоциклов. Подбираем, производим и обслуживаем проекты
               любой сложности.
